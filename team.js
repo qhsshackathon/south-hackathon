@@ -11,7 +11,4 @@ window.SB_TEAM = {
   // After you publish to GitHub Pages, put the game's address here so the QR code
   // also works when you present from a file. e.g. 'https://yourname.github.io/springback/'
   url: '',
-
-  // Some competition rules ask entrants to say when AI helped.
-  aiCredit: 'Built with help from Claude, an AI assistant'
 };

@@ -14,7 +14,7 @@
   <section class="slide sky grid" data-file="welcome.exe" data-bar="#5d4ddb">
     <div class="panel hero">
       <h1 class="title" data-px="SPRINGBACK" data-size="112px" data-shadow="#ff9fce"></h1>
-      <p class="lead">Every fall plants a spring.</p>
+      <p class="lead">Get knocked down. Come back higher.</p>
       <h2 data-px="PRESENTED BY:" data-size="34px"></h2>
       <h2 class="who" id="presentedBy" data-size="40px"></h2>
       <p class="event" id="eventName"></p>
@@ -35,11 +35,11 @@
   <section class="slide sky dots" data-file="stats.htm" data-bar="#74ceff">
     <h2 class="head" data-px="THE PROBLEM" data-size="70px"></h2>
     <div class="cards3">
-      <article class="pixcard pinkcard"><span class="bigpx" data-px="GAME|OVER" data-size="46px"></span><p>Many games answer a mistake by erasing your whole attempt.</p></article>
-      <article class="pixcard yellowcard"><span class="bigpx" data-px="NO|RESTART" data-size="46px"></span><p>Real life has no restart button. Bad grades, injuries, loss and storms stay.</p></article>
+      <article class="pixcard pinkcard"><span class="bigpx" data-px="GAME|OVER" data-size="46px"></span><p>Many games treat falling as failing and erase your whole attempt.</p></article>
+      <article class="pixcard yellowcard"><span class="bigpx" data-px="NO|RESTART" data-size="46px"></span><p>Real life has no restart button. A missed team, a flood or a fire stays.</p></article>
       <article class="pixcard greencard"><span class="bigpx" data-px="1 IN 3" data-size="66px"></span><p>US high school students reported persistent sadness or hopelessness.</p><small>CDC Youth Risk Behavior Survey, 2025 (33.3%)</small></article>
     </div>
-    <p class="question">What if falling left something <mark>useful</mark> behind?</p>
+    <p class="question">What if a game let you practise <mark>getting back up</mark>?</p>
   </section>
 
   <!-- 4 -->
@@ -48,7 +48,7 @@
       <h2 class="head left" data-px="NOT A|HEALTH BAR.|A BOUNCE." data-size="54px"></h2>
       <p><b>Resilience</b> comes from the Latin <i>resilire</i>: to leap back.</p>
       <p>In physics, it is the energy something can absorb and give back.</p>
-      <p>In our game, that <u>is</u> the character's physics.</p>
+      <p>In our game that <u>is</u> the physics: you get knocked flat, choose what helps, and come back higher.</p>
     </div>
     <div class="win lab"><div class="bar"><span>bounce_lab.exe</span><span class="winbtns"><i>_</i><i>□</i><i>×</i></span></div>
       <canvas id="lab" width="600" height="430" aria-label="Two characters bouncing: one alone flattens out, one with support bounces higher each time"></canvas>
@@ -65,14 +65,14 @@
   <section class="slide white" data-file="game_design.doc" data-bar="#b2b6f5">
     <h2 class="head purpleink" data-px="5 DESIGN PRINCIPLES" data-size="56px"></h2>
     <div class="five">
-      <article><span data-sprite="star"></span><h3>SPACE</h3><p>A tall climb: grey day, storm, burnt forest, empty market, sunrise.</p></article>
-      <article><span data-sprite="ghost"></span><h3>COMPONENTS</h3><p>Pip, ledges, heavy thoughts, springs, neighbors, wind and seeds.</p></article>
-      <article><span data-sprite="spring"></span><h3>MECHANICS</h3><p>Steer. Squish just before landing. Choose how to get back up.</p></article>
-      <article><span data-sprite="heart"></span><h3>RULES</h3><p>No game over. A fall plants a spring. Fragile ledges need a squish.</p></article>
-      <article><span data-sprite="flower"></span><h3>GOALS</h3><p>Reach the summit with 3 different seeds, and bloom.</p></article>
+      <article><span data-sprite="star"></span><h3>SPACE</h3><p>Three climbs and a finale: a tryout, a flood, a fire, then helping a friend.</p></article>
+      <article><span data-sprite="ghost"></span><h3>COMPONENTS</h3><p>Pip, ledges, choice cards, supporters, a safety net and a friend named Jay.</p></article>
+      <article><span data-sprite="spring"></span><h3>MECHANICS</h3><p>Steer. Bounce on the beat. Bounce into the choice that would help.</p></article>
+      <article><span data-sprite="heart"></span><h3>RULES</h3><p>You can't dodge the hit. Good choices raise your bounce. Friends shorten your next fall.</p></article>
+      <article><span data-sprite="flower"></span><h3>GOALS</h3><p>Come back higher three times, then help Jay get up.</p></article>
     </div>
     <ol class="steps" id="steps">
-      <li><b>IDEA</b><span>What if falling gave you something?</span></li>
+      <li><b>IDEA</b><span>How do people bounce back?</span></li>
       <li><b>RULES</b><span>The five principles above</span></li>
       <li><b>CODE</b><span>Plain JavaScript, no libraries</span></li>
       <li><b>TEST</b><span>A bot plays 200 worlds</span></li>
@@ -85,36 +85,40 @@
     <div class="code4">
       <article><h3>1 · A body made of 20 springs</h3><pre>u[i] += (-k * d[i] - 7 * u[i]
   + 420 * (left + right - 2*d[i])) * dt;</pre></article>
-      <article><h3>2 · Timing beats button-mashing</h3><pre>var q = since &lt;= window ? 'perfect'
-  : (g.held &amp;&amp; since &lt;= 0.45 ? 'held' : 'none');</pre></article>
-      <article><h3>3 · Your fall becomes a spring</h3><pre>p.type = 'spring';
-if (g.springs.indexOf(id) &lt; 0) g.springs.push(id);</pre></article>
-      <article><h3>4 · Pass the Bounce, no server</h3><pre>'b=' + list.join('.') + '&amp;m=' + msg
-// + our own QR encoder, no accounts</pre></article>
+      <article><h3>2 · Support raises your bounce</h3><pre>LOW_V: [190, 260, 340] // 0, 1, 2
+pip.vy = C.LOW_V[Math.min(2, g.level)];</pre></article>
+      <article><h3>3 · Friends shorten the fall</h3><pre>function cushion(g) {
+  return Math.min(90, g.allies.length * 45);
+}</pre></article>
+      <article><h3>4 · Always higher than before</h3><pre>target = base(g.chapter + 1); // above
+pip.vy = Math.sqrt(2 * C.G *
+  (target + 90 - pip.y));</pre></article>
     </div>
-    <div class="botline"><span data-sprite="ghost"></span><p><b>Our bot is a playtester:</b> 200 random worlds, 200 finished, with perfect timing <i>and</i> with no squishing at all.</p></div>
+    <div class="botline"><span data-sprite="ghost"></span><p><b>Our bot is a playtester:</b> 200 worlds in each of 4 play styles, all finished, including one that tries the unhelpful choice first.</p></div>
   </section>
 
   <!-- 8 -->
-  <section class="slide pink" data-file="audience.htm" data-bar="#ff66c4">
-    <h2 class="head pinkink" data-px="WHO IT HELPS" data-size="60px"></h2>
+  <section class="slide pink" data-file="why_resilience.htm" data-bar="#ff66c4">
+    <h2 class="head pinkink" data-px="WHY IT'S RESILIENCE" data-size="54px"></h2>
     <div class="who-grid">
-      <article class="pixcard whitecard">
-        <h3>AUDIENCE</h3>
-        <p>Ages 11+: anyone having a rough day, and classrooms or counselors starting a conversation.</p>
-        <p><b>One-button mode:</b> playable with a single tap.</p>
-      </article>
       <article class="pixcard whitecard wide">
-        <h3>ONE MECHANIC, FOUR KINDS OF RESILIENCE</h3>
+        <h3>THE RESEARCH IDEA → WHAT YOU DO IN THE GAME</h3>
         <table>
-          <tr><td>Grey Day</td><td>Personal</td><td>SDG 3 · Good health &amp; well-being</td></tr>
-          <tr><td>The Storm</td><td>Community &amp; weather</td><td>SDG 11 · Sustainable communities</td></tr>
-          <tr><td>Burnt Forest</td><td>Nature</td><td>SDG 15 · Life on land</td></tr>
-          <tr><td>Empty Market</td><td>Food systems</td><td>SDG 2 · Zero hunger</td></tr>
+          <tr><td>Adversity</td><td>The hit you cannot dodge</td></tr>
+          <tr><td>Supportive relationships</td><td>Text a friend, knock next door, your safety net</td></tr>
+          <tr><td>Adaptive skills</td><td>Rest, one slow breath, make a plan, care for soil</td></tr>
+          <tr><td>Bouncing back</td><td>You launch higher than where you fell, then help Jay</td></tr>
         </table>
+        <p class="source">Center on the Developing Child at Harvard University: protective experiences and adaptive skills counterbalance adversity (2015, research on children).</p>
+      </article>
+      <article class="pixcard whitecard">
+        <h3>WHO IT HELPS</h3>
+        <p>Ages 11+, and classrooms or counselors starting a conversation.</p>
+        <p><b>One-button mode</b> for players who can't use arrows.</p>
+        <p>Personal, community, nature and food: SDGs 3, 11, 15 and 2.</p>
       </article>
     </div>
-    <div class="measure"><span data-sprite="heart"></span><p><b>We built in a way to measure impact:</b> “I can get back up” rated 1–5 before and after. It stays on the device.</p></div>
+    <div class="measure"><span data-sprite="heart"></span><p><b>You leave with your own Bounce Plan,</b> and a before-and-after “I can get back up” rating measures the change.</p></div>
   </section>
 
   <!-- 9 -->
@@ -122,12 +126,12 @@ if (g.springs.indexOf(id) &lt; 0) g.springs.push(id);</pre></article>
     <div class="moon"></div><div class="hills"></div>
     <div class="panel thanks">
       <h2 class="purpleink" data-px="THANK YOU!" data-size="80px"></h2>
-      <p class="lead">Bounce back. Then pass it on.</p>
+      <p class="lead">Bounce back. Then help someone else up.</p>
       <div class="thanks-row">
         <ul>
           <li><span data-sprite="heart"></span>No game over</li>
-          <li><span data-sprite="spring"></span>Falls become springs</li>
-          <li><span data-sprite="neighbor"></span>Your springs help a friend</li>
+          <li><span data-sprite="spring"></span>Every comeback goes higher</li>
+          <li><span data-sprite="neighbor"></span>Your plan can catch a friend</li>
         </ul>
         <figure><canvas id="bigqr" width="10" height="10" aria-label="QR code to play the game"></canvas><figcaption id="qrcap"></figcaption></figure>
       </div>

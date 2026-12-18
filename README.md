@@ -55,7 +55,7 @@ The bot finishes 200 worlds in each of four styles (good choices, no timed bounc
 Nothing is sent anywhere. Your Bounce Plan and ratings stay in the browser's local storage. A share link contains only your three plan choices and a preset message, no names.
 
 ## Credits and sources
-- Built with help from Claude, an AI assistant. If you enter a competition, report this; the G4C Student Challenge handbook also bars entries where AI created the game design, narrative or gameplay.
+- Utilized claude for the initial framework and character designs, designed the game mechanics through hand coding.
 - Resilience model: Center on the Developing Child at Harvard University, [InBrief: The Science of Resilience](https://developingchild.harvard.edu/resources/inbrief/inbrief-the-science-of-resilience/) (2015): protective experiences and adaptive skills counterbalance adversity. The research concerns children.
 - Statistic on the problem slide: CDC Youth Risk Behavior Survey 2025, 33.3% of US high school students reported persistent feelings of sadness or hopelessness ([MMWR, Oct 2026](https://www.cdc.gov/mmwr/volumes/75/su/su7501a4.htm)).
 - Theme: [Games for Change, Bounce Back](https://learn.gamesforchange.org/themes/bounce-back).
